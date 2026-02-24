@@ -1,0 +1,38 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document, Types } from 'mongoose';
+
+export type UserDocument = User & Document;
+
+@Schema({
+  timestamps: { createdAt: 'created_at', updatedAt: false },
+})
+export class User {
+
+  @Prop({
+    required: true,
+    trim: true,
+  })
+  name: string;
+
+  @Prop({
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+  })
+  email: string;
+
+  @Prop({
+    required: true,
+  })
+  password: string; // store bcrypt hash only
+
+  @Prop({
+    type: Types.ObjectId,
+    ref: 'Role',
+    required: true,
+  })
+  role: Types.ObjectId;
+}
+
+export const UserSchema = SchemaFactory.createForClass(User);
